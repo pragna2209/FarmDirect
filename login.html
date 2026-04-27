@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FarmDirect Login</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#a8e6cf,#dcedc8,#f8f8f8);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.main-wrapper{width:900px;}
+.auth-layout{
+  display:flex;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 20px 50px rgba(0,0,0,0.15);
+}
+.wellness-card{flex:1;background:white;padding:40px;}
+.visual-panel{
+  flex:1;
+  background:url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6');
+  background-size:cover;
+}
+.input-group{margin-bottom:25px;}
+.input-group input,.input-group select{
+  width:100%;padding:15px;border-radius:10px;border:1px solid #ccc;
+}
+button{
+  width:100%;padding:15px;border:none;border-radius:10px;
+  background:linear-gradient(135deg,#4caf50,#66bb6a);
+  color:white;font-weight:bold;cursor:pointer;margin-bottom:10px;
+}
+.lang-btns{position:fixed;top:20px;right:20px;display:flex;gap:5px;}
+.lang-btns button{
+  width:auto;padding:6px 12px;font-size:13px;border-radius:8px;
+  background:#2e7d32;color:white;border:none;cursor:pointer;
+}
+@media(max-width:600px){
+  .main-wrapper{width:95%;}
+  .auth-layout{flex-direction:column;}
+  .visual-panel{height:150px;flex:none;}
+  .wellness-card{padding:20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Language Buttons -->
+<div class="lang-btns">
+  <button onclick="setLang('en')">EN</button>
+  <button onclick="setLang('hi')">हि</button>
+  <button onclick="setLang('te')">తె</button>
+</div>
+
+<div class="main-wrapper">
+<div class="auth-layout">
+<div class="wellness-card">
+
+<h1>🌱 FarmDirect</h1>
+<p data-lang="loginTitle">Login to continue</p>
+
+<form onsubmit="event.preventDefault(); handleLogin();">
+
+<div class="input-group">
+<select id="farmerLoginMethod" onchange="toggleFarmerLogin()">
+  <option value="email" data-lang="emailLogin">Email Login</option>
+  <option value="phone" data-lang="phoneLogin">Phone Login (OTP)</option>
+</select>
+</div>
+
+<!-- EMAIL -->
+<div id="emailLoginBlock">
+<div class="input-group">
+  <input type="email" id="email" data-lang-placeholder="email" placeholder="Email">
+</div>
+<div class="input-group">
+  <input type="password" id="password" data-lang-placeholder="password" placeholder="Password">
+</div>
+</div>
+
+<!-- PHONE -->
+<div id="phoneLoginBlock" style="display:none;">
+<div class="input-group">
+  <input type="text" id="phone" placeholder="Phone Number">
+</div>
+<button type="button" onclick="sendLoginOTP()" data-lang="getOtp">Get OTP</button>
+<div id="otpSection" style="display:none;">
+<div class="input-group">
+  <input type="text" id="otp" placeholder="Enter OTP">
+</div>
+<p id="timer" style="font-size:14px;color:#666;"></p>
+<button type="button" onclick="sendLoginOTP()" data-lang="resendOtp">Resend OTP</button>
+</div>
+</div>
+
+<button type="submit" data-lang="loginBtn">Login</button>
+
+<div style="text-align:center;margin-top:20px;font-size:14px;">
+  <span data-lang="newUser">New to FarmDirect? </span>
+  <a href="signup.html" style="color:#4caf50;font-weight:600;text-decoration:none;" data-lang="signupLink">Sign up</a>
+</div>
+
+</form>
+</div>
+<div class="visual-panel"></div>
+</div>
+</div>
+
+<script src="lang.js"></script>
+<script src="auth.js"></script>
+<script>
+function toggleFarmerLogin(){
+  let method = document.getElementById("farmerLoginMethod").value;
+  document.getElementById("emailLoginBlock").style.display = method === "email" ? "block" : "none";
+  document.getElementById("phoneLoginBlock").style.display = method === "phone" ? "block" : "none";
+}
+
+// Apply placeholder translations
+function applyPlaceholders() {
+  document.querySelectorAll("[data-lang-placeholder]").forEach(el => {
+    let key = el.getAttribute("data-lang-placeholder");
+    el.placeholder = t(key);
+  });
+}
+document.addEventListener("DOMContentLoaded", applyPlaceholders);
+</script>
+</body>
+</html>
