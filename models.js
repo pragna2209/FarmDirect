@@ -5,7 +5,7 @@ const userSchema = new mongoose.Schema({
   name: String,
   email: String,
   password: String,
-  role: String // "farmer" or "customer"
+  role: String
 });
 
 // 🥦 Product
@@ -13,7 +13,7 @@ const productSchema = new mongoose.Schema({
   name: String,
   price: Number,
   image: String,
-  farmer: String // email
+  farmer: String
 });
 
 // 🧾 Order

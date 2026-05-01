@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard - FarmDirect</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+  background: #f1f8e9;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.card {
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: #2e7d32;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-success px-4">
+  <span class="navbar-brand">🌾 FarmDirect</span>
+  <button id="logoutBtn" onclick="logout()"class="btn btn-light btn-sm">Logout</button>
+</nav>
+
+<div class="container mt-4">
+
+  <h2>👤 My Dashboard</h2>
+
+  <div class="row g-4">
+
+  <div class="col-md-6">
+    <div class="stat-card">
+      <h6>Total Orders</h6>
+      <h3 id="orders"></h3>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="stat-card">
+      <h6>Total Spent</h6>
+      <h3>₹<span id="spent"></span></h3>
+    </div>
+  </div>
+
+</div>
+
+  <a href="orders.html" class="btn btn-success">View Orders</a>
+
+</div>
+
+<script src="dashboard.js"></script>
+<script src="main.js"></script>
+
+</body>
+</html>

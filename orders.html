@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Orders - FarmDirect</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(135deg,#e8f5e9,#f1f8e9);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .container {
+      margin-top: 40px;
+    }
+
+    h2 {
+      color: #2e7d32;
+      font-weight: bold;
+    }
+
+    .order-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      animation: fadeIn 0.5s ease;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .status {
+      font-weight: bold;
+      color: #43a047;
+    }
+
+    .empty {
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+
+<body>
+ 
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-success px-4">
+  <a class="navbar-brand fw-bold" href="index.html">🌾 FarmDirect</a>
+  <div class="d-flex align-items-center gap-2">
+    <!-- Language Buttons -->
+    <button onclick="setLang('en')" class="btn btn-sm btn-outline-light">EN</button>
+    <button onclick="setLang('hi')" class="btn btn-sm btn-outline-light">हि</button>
+    <button onclick="setLang('te')" class="btn btn-sm btn-outline-light">తె</button>
+    <a href="index.html" class="btn btn-light btn-sm" data-lang="home">Home</a>
+    <button id="logoutBtn" onclick="logout()" class="btn btn-light btn-sm" data-lang="logout">Logout</button>
+  </div>
+</nav>
+ 
+<div class="container mt-4">
+ 
+  <h2 class="mb-4" data-lang="ordersTitle">📦 My Orders</h2>
+ 
+  <div id="orders-container"></div>
+ 
+  <div id="empty" class="empty" style="display:none;">
+    <h4 data-lang="noOrders">No orders found 😔</h4>
+  </div>
+ 
+</div>
+ 
+<script src="lang.js"></script>
+<script src="orders.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

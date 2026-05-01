@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farmer Orders - FarmDirect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #f1f8e9;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .order-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .navbar {
+      background: linear-gradient(135deg, #2e7d32, #43a047);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark px-4">
+  <a class="navbar-brand fw-bold" href="farmer.html">🌾 Farmer Orders</a>
+  <div class="d-flex gap-2">
+    <a href="farmer.html" class="btn btn-light btn-sm">Dashboard</a>
+    <button id="logoutBtn" onclick="logout()" class="btn btn-light btn-sm">Logout</button>
+  </div>
+</nav>
+
+<div class="container mt-4">
+
+  <h2 class="mb-4" style="color:#2e7d32;">📦 My Orders</h2>
+
+  <!-- Empty message -->
+  <div id="empty" style="display:none;" class="text-center mt-5">
+    <h4 class="text-muted">No orders yet! 📭</h4>
+    <p>When customers place orders, they will appear here.</p>
+  </div>
+
+  <!-- Orders container -->
+  <div id="orders-container"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="farmer-orders.js"></script>
+<script src="main.js"></script>
+
+</body>
+</html>

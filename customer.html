@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Customer Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background:#f1f8e9;
+      font-family:'Segoe UI';
+    }
+
+    .card-box {
+      background:white;
+      padding:20px;
+      border-radius:15px;
+      margin-bottom:20px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container py-5">
+
+  <h2>👤 Customer Dashboard</h2>
+
+  <div class="card-box">
+    <h5>Welcome, <span id="userName"></span></h5>
+  </div>
+
+  <div class="card-box">
+    <h5>Your Stats</h5>
+    <p>Total Orders: <span id="orderCount">0</span></p>
+  </div>
+
+  <div class="card-box">
+    <button onclick="goOrders()" class="btn btn-success">View Orders</button>
+    <button onclick="logout()" class="btn btn-danger">Logout</button>
+  </div>
+
+</div>
+
+<script src="lang.js"></script>
+<script src="checkout.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

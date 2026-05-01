@@ -9,7 +9,7 @@ app.use(cors());
 app.use(express.json());
 
 // DB
-mongoose.connect("mongodb://pragna:pragna000@ac-4jiowkz-shard-00-00.tg0alwe.mongodb.net:27017,ac-4jiowkz-shard-00-01.tg0alwe.mongodb.net:27017,ac-4jiowkz-shard-00-02.tg0alwe.mongodb.net:27017/?ssl=true&replicaSet=atlas-15k2re-shard-0&authSource=admin&appName=Cluster0")
+mongoose.connect("mongodb://pragna:pragna000@ac-4jiowkz-shard-00-00.tg0alwe.mongodb.net:27017,ac-4jiowkz-shard-00-01.tg0alwe.mongodb.net:27017,ac-4jiowkz-shard-00-02.tg0alwe.mongodb.net:27017/farmDB?ssl=true&replicaSet=atlas-15k2re-shard-0&authSource=admin&appName=Cluster0")
 .then(() => console.log("DB Connected ✅"))
 .catch(err => console.log("Error:", err.message));
 
@@ -164,6 +164,6 @@ app.put("/notification/:id", async (req, res) => {
 
 // ================== SERVER ==================
 
-app.listen(3000, () => {
-  console.log("Server running on http://localhost:3000");
+app.listen(process.env.PORT || 3000, () => {
+  console.log("Server running!");
 });

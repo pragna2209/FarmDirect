@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FarmDirect Signup</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#a8e6cf,#dcedc8,#f8f8f8);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.main-wrapper{width:900px;}
+.auth-layout{
+  display:flex;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 20px 50px rgba(0,0,0,0.15);
+}
+.wellness-card{flex:1;background:white;padding:40px;}
+.visual-panel{
+  flex:1;
+  background:url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6');
+  background-size:cover;
+  background-position:center;
+}
+h1{color:#2e7d32;margin-bottom:10px;}
+p{color:#66bb6a;margin-bottom:30px;}
+.input-group{margin-bottom:20px;}
+.input-group input,.input-group select{
+  width:100%;padding:14px;border-radius:10px;border:1px solid #ccc;
+}
+button{
+  width:100%;padding:15px;border:none;border-radius:10px;
+  background:linear-gradient(135deg,#4caf50,#66bb6a);
+  color:white;font-weight:bold;cursor:pointer;margin-bottom:10px;
+}
+.footer-text{text-align:center;margin-top:20px;}
+.lang-btns{position:fixed;top:20px;right:20px;display:flex;gap:5px;}
+.lang-btns button{
+  width:auto;padding:6px 12px;font-size:13px;border-radius:8px;
+  background:#2e7d32;color:white;border:none;cursor:pointer;
+}
+@media(max-width:600px){
+  .main-wrapper{width:95%;}
+  .auth-layout{flex-direction:column;}
+  .visual-panel{height:200px;flex:none;}
+  .wellness-card{padding:20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Language Buttons -->
+<div class="lang-btns">
+  <button onclick="setLang('en')">EN</button>
+  <button onclick="setLang('hi')">हि</button>
+  <button onclick="setLang('te')">తె</button>
+</div>
+
+<div class="main-wrapper">
+<div class="auth-layout">
+<div class="wellness-card">
+
+<h1>🌱 FarmDirect</h1>
+<p data-lang="signupTitle">Create your account</p>
+
+<form onsubmit="handleSignup(); return false;">
+
+  <div class="input-group">
+    <input type="text" id="name" data-lang-placeholder="name" placeholder="Full Name">
+  </div>
+
+  <div class="input-group">
+    <input type="email" id="email" data-lang-placeholder="email" placeholder="Email">
+  </div>
+
+  <div class="input-group">
+    <input type="password" id="password" data-lang-placeholder="password" placeholder="Password">
+  </div>
+
+  <div class="input-group">
+    <input type="password" id="confirmPassword" data-lang-placeholder="confirmPassword" placeholder="Confirm Password">
+  </div>
+
+  <div id="error-msg" style="color:red;display:none;margin-bottom:10px;">
+    Passwords do not match ❌
+  </div>
+
+  <div class="input-group">
+    <select id="role">
+      <option value="customer" data-lang="customer">Customer</option>
+      <option value="farmer" data-lang="farmer">Farmer</option>
+    </select>
+  </div>
+
+  <div class="input-group" id="farmerSignupChoice" style="display:none;">
+    <select id="farmerSignupMethod" onchange="toggleFarmerSignup()">
+      <option value="email">Email Signup</option>
+      <option value="phone">Phone Signup (OTP)</option>
+    </select>
+  </div>
+
+  <div id="phoneSignupBlock" style="display:none;">
+    <div class="input-group">
+      <input type="text" id="phone" placeholder="Phone Number">
+    </div>
+    <button type="button" onclick="sendSignupOTP()">Get OTP</button>
+    <div id="signupOtpSection" style="display:none;">
+      <div class="input-group">
+        <input type="text" id="signupOtp" placeholder="Enter OTP">
+      </div>
+    </div>
+  </div>
+
+  <button type="submit" id="signupBtn" data-lang="signupBtn">Sign Up</button>
+
+  <div class="footer-text">
+    <span data-lang="alreadyUser">Already have an account?</span>
+    <a href="login.html" style="color:#4caf50;font-weight:600;text-decoration:none;" data-lang="loginLink">Login</a>
+  </div>
+
+</form>
+</div>
+<div class="visual-panel"></div>
+</div>
+</div>
+
+<script src="lang.js"></script>
+<script src="auth.js"></script>
+<script>
+// Apply placeholder translations
+function applyPlaceholders() {
+  document.querySelectorAll("[data-lang-placeholder]").forEach(el => {
+    let key = el.getAttribute("data-lang-placeholder");
+    el.placeholder = t(key);
+  });
+}
+document.addEventListener("DOMContentLoaded", applyPlaceholders);
+
+// Role change
+document.getElementById("role").addEventListener("change", function () {
+  document.getElementById("farmerSignupChoice").style.display =
+    this.value === "farmer" ? "block" : "none";
+});
+
+function toggleFarmerSignup() {
+  let method = document.getElementById("farmerSignupMethod").value;
+  document.getElementById("phoneSignupBlock").style.display =
+    method === "phone" ? "block" : "none";
+}
+</script>
+</body>
+</html>
